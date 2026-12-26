@@ -1,0 +1,6 @@
+{
+  "name": "CineRoam",
+  "description": "Free movie streaming with offline downloads for travelers and Google Cast support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
