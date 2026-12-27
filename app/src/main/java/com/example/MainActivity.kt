@@ -7,6 +7,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.ui.AddonsViewModel
 import com.example.ui.CineRoamRoot
 import com.example.ui.CineRoamViewModel
 import com.example.ui.theme.CineRoamTheme
@@ -24,7 +25,10 @@ class MainActivity : ComponentActivity() {
                 val vm: CineRoamViewModel = viewModel(
                     factory = CineRoamViewModel.Factory(container)
                 )
-                CineRoamRoot(viewModel = vm)
+                val addonsVm: AddonsViewModel = viewModel(
+                    factory = AddonsViewModel.Factory(container)
+                )
+                CineRoamRoot(viewModel = vm, addonsViewModel = addonsVm)
             }
         }
     }

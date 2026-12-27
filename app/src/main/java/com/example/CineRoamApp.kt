@@ -1,6 +1,7 @@
 package com.example
 
 import android.app.Application
+import com.example.data.addons.StremioAddonRepository
 import com.example.data.cast.CastController
 import com.example.data.download.OfflineDownloadManager
 import com.example.data.local.CineRoamDatabase
@@ -15,6 +16,9 @@ class AppContainer(application: Application) {
         context = application,
         downloadDao = database.downloadDao(),
         networkMonitor = networkMonitor
+    )
+    val addonRepository: StremioAddonRepository = StremioAddonRepository(
+        addonDao = database.stremioAddonDao()
     )
     val castController: CastController = CastController(application)
 }

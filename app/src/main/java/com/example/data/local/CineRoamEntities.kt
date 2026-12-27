@@ -28,3 +28,19 @@ data class PlaybackProgressEntity(
     val durationMs: Long,
     val updatedAtMs: Long = System.currentTimeMillis()
 )
+
+@Entity(tableName = "stremio_addons")
+data class StremioAddonEntity(
+    @PrimaryKey val manifestUrl: String,
+    val baseUrl: String,
+    val addonId: String,
+    val name: String,
+    val version: String,
+    val description: String,
+    val logoUrl: String? = null,
+    val typesCsv: String = "",
+    val resourcesCsv: String = "",
+    val catalogsJson: String = "[]",
+    val isEnabled: Boolean = true,
+    val installedAtMs: Long = System.currentTimeMillis()
+)

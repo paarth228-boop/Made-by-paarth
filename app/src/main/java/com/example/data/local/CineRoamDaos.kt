@@ -56,3 +56,24 @@ interface PlaybackProgressDao {
     @Query("DELETE FROM playback_progress WHERE movieId = :movieId")
     suspend fun deleteById(movieId: String)
 }
+
+@Dao
+interface StremioAddonDao {
+    @Query("SELECT * FROM stremio_addons ORDER BY installedAtMs DESC")
+    fun observeAll(): Flow<List<StremioAddonEntity>>
+
+    @Query("SELECT * FROM stremio_addons")
+    suspend fun getAllOnce(): List<StremioAddonEntity>
+
+    @Query("SELECT * FROM stremio_addons WHERE manifestUrl = :manifestUrl LIMIT 1")
+    suspend fun getByManifestUrl(manifestUrl: String): StremioAddonEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsert(entity: StremioAddonEntity)
+
+    @Query("UPDATE stremio_addons SET isEnabled = :enabled WHERE manifestUrl = :manifestUrl")
+    suspend fun setEnabled(manifestUrl: String, enabled: Boolean)
+
+    @Query("DELETE FROM stremio_addons WHERE manifestUrl = :manifestUrl")
+    suspend fun deleteByManifestUrl(manifestUrl: String)
+}
